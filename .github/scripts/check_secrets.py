@@ -18,11 +18,11 @@ secrets = [
 fields = []
 
 for name in secrets:
-    configured = bool(os.getenv(name))
+    configured = os.getenv(name)
 
     fields.append({
         "name": name,
-        "value": "Configured" if configured else "Missing",
+        "value": configured,
         "inline": True
     })
 
