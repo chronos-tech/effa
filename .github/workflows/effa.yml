@@ -82,14 +82,16 @@ jobs:
 
           DEPLOY_DIR="netlify-deploy"
 
-          mkdir -p "$DEPLOY_DIR/$VERSION"
+          # Preserve the original CSS directory structure
+          REGULAR_FILE_PATH="${CSS_FILE_PATH//-plus/}"
+
+          mkdir -p "$DEPLOY_DIR/$VERSION/$(dirname "$CSS_FILE_PATH")"
+          mkdir -p "$DEPLOY_DIR/$VERSION/$(dirname "$REGULAR_FILE_PATH")"
 
           cp "$VERSION/$CSS_FILE_PATH" "$DEPLOY_DIR/$VERSION/$CSS_FILE_PATH"
-
-          REGULAR_FILE_PATH="${CSS_FILE_PATH//-plus/}"
           cp "$VERSION/$REGULAR_FILE_PATH" "$DEPLOY_DIR/$VERSION/$REGULAR_FILE_PATH"
 
-          echo "Deploying both CSS variants..."
+          echo "Deploying both CSS files..."
 
           DEPLOY_OUTPUT=$(netlify deploy \
             --dir="$DEPLOY_DIR" \
